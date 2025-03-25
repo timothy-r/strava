@@ -5,7 +5,10 @@
         "code": "a09a443d7f115abab2ba59583900a58b73367ed1",
         "refresh_token":"3f429adeabc94084c4374257b3b3ffaa96af1630",
         "auth_url":"https://www.strava.com/oauth/token",
-        "activites_url": "https://www.strava.com/api/v3/athlete/activities"
+        "activites_url": "https://www.strava.com/api/v3/athlete/activities",
+        "cache_key": "strava"
     },
-    "cache_file": "cache/cache.json"
+    "cache": {
+        "strava":"./cache/cache.json"
+    }
 }

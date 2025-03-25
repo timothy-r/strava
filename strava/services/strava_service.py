@@ -1,23 +1,35 @@
-from cmath import sin
 import requests
 import urllib3
 import json
 import os
 import logging
-# import time
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+from strava.services.cache_service import CacheService
+
+
 class StravaService:
 
-    def __init__(self, config:dict, cache_file:str = None) -> None:
+    def __init__(
+        self,
+        cache_service:CacheService,
+        config:dict,
+    ) -> None:
+
         self._config = config
-        self._cache_file = cache_file
+        self._cache = cache_service.get(config["cache_key"])
+        # self._cache_file = cache_file
+        self._use_cache = False
 
-    def get_data(self, use_cache:bool) -> list:
+    def set_use_cache(self, use_cache:bool) -> None:
+        self._use_cache = use_cache
 
-        if use_cache:
-            cached_data = self._read_cache()
+    def get_raw_data(self) -> list:
+
+        if self._use_cache:
+            # cached_data = self._read_cache()
+            cached_data = self._cache.read()
             if cached_data:
                 logging.info("Reading from cached data")
                 return cached_data
@@ -36,7 +48,8 @@ class StravaService:
                 break
             results += data
 
-        self._write_cache(results)
+        # self._write_cache(results)
+        self._cache.write_json(data=results)
         return results
 
     def _get_access_token(self) -> str:

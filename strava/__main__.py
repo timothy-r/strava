@@ -1,41 +1,35 @@
 import sys
 import logging
 
-from typing import Callable
-
 from dependency_injector.wiring import Provide, inject
 
 from strava.container import Container
 from strava.services.strava_service import StravaService
-from strava.services.strava_data_service import StravaDataService
 from strava.services.plot_service import PlotService
 
 @inject
 def main(
     use_cache:bool = False,
     strava_service: StravaService = Provide[Container.strava_service],
-    strava_data_service: StravaDataService = Provide[Container.strava_data_service],
     plot_service: PlotService = Provide[Container.plot_service]
 ) -> None:
 
     logging.debug(f"main use_cache={use_cache}")
 
-    data = strava_service.get_data(use_cache=use_cache)
-    strava_data_service.read_data(data=data)
+    strava_service.set_use_cache(use_cache=use_cache)
 
     # generate output from the data
-    plot_service.plot_average_hr(runs=strava_data_service.get_runs_with_hr())
+    plot_service.plot_average_hr_of_runs()
 
 
 if __name__ == "__main__":
     # logging
-    logging.basicConfig(level=logging.DEBUG)
+    logging.basicConfig(level=logging.INFO)
 
     container = Container()
 
     container.init_resources()
     container.wire(modules=[__name__])
-
 
     args = sys.argv
     # remove the module name
@@ -44,5 +38,11 @@ if __name__ == "__main__":
         use_cache = bool(int(args.pop(0)) != 0)
     else:
         use_cache = False
+
+    if not use_cache:
+        config = container.config()
+        print(config)
+        cache = container.cache_service().get(config["strava"]["cache_key"])
+        cache.clear()
 
     main(use_cache=use_cache)

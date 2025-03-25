@@ -6,9 +6,16 @@ import os
 
 from datetime import datetime
 
+from strava.services.strava_data_service import StravaDataService
+
 class PlotService:
 
-    def plot_average_speed(self, runs:pd.DataFrame):
+    def __init__(self, strava_data_service:StravaDataService):
+        self._strava_data_service = strava_data_service
+
+    def plot_average_speed_of_runs(self):
+
+        runs = self._strava_data_service.get_runs()
 
         with plt.style.context('Solarize_Light2'):
 
@@ -50,7 +57,10 @@ class PlotService:
         plt.close(fig)
 
 
-    def plot_average_hr(self, runs: pd.DataFrame):
+    def plot_average_hr_of_runs(self):
+
+        runs = self._strava_data_service.get_runs_with_hr()
+
         with plt.style.context('Solarize_Light2'):
 
             fig = plt.figure() #create overall container
