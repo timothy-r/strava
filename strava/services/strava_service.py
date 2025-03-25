@@ -14,12 +14,13 @@ class StravaService:
         self._config = config
         self._cache_file = cache_file
 
-    def get_data(self) -> list:
+    def get_data(self, use_cache:bool) -> list:
 
-        cached_data = self._read_cache()
-        if cached_data:
-            logging.info("Reading from cached data")
-            return cached_data
+        if use_cache:
+            cached_data = self._read_cache()
+            if cached_data:
+                logging.info("Reading from cached data")
+                return cached_data
 
         access_token = self._get_access_token()
         results = []

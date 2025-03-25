@@ -1,0 +1,98 @@
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import numpy as np
+import pandas as pd
+
+from datetime import datetime
+
+class PlotService:
+
+    def plot_average_speed(runs:pd.DataFrame):
+
+        with plt.style.context('Solarize_Light2'):
+
+            fig = plt.figure() #create overall container
+            ax1 = fig.add_subplot(111) #add a 1 by 1 plot to the figure
+            x = np.asarray(runs.distance/1000.0)  #convert data to numpy array
+
+            # calculate speed in km/hr
+            # dist = metres, moving_time = seconds
+
+            y = np.asarray(((runs.distance / runs.moving_time) * 60 * 60) / 1000.0)
+            # y = np.asarray(runs.average_speed)
+
+            ax1.scatter(x, y, s=5) #plot data points in scatter plot on ax1
+
+            ax1.set_title('Average speed over distance')
+            # ax1.set_ylim([0,5])
+            #add trend line
+            # x2 = mdates.date2num(x)
+
+            # x2 = x
+            # z=np.polyfit(x2,y,1)
+            # p=np.poly1d(z)
+
+            _plot_line(plt=plt, x=x, y=y, colour='#6002bf',style='dotted')
+            # plt.plot(x,p(x2),'r--')
+
+            plt.xlabel('km')
+            plt.ylabel('km/hr')
+            #format the figure and display
+            # fig.autofmt_xdate(rotation=45)
+            fig.tight_layout()
+
+        fig.show()
+        image_file = os.path.join(path, 'average-speed.png')
+        fig.savefig(image_file)
+        plt.close(fig)
+
+
+    def plot_average_hr(runs: pd.DataFrame):
+        with plt.style.context('Solarize_Light2'):
+
+            fig = plt.figure() #create overall container
+            ax1 = fig.add_subplot(111) #add a 1 by 1 plot to the figure
+            ax1.set_title('Heart rate over time')
+
+            # x is date
+            x = np.asarray(runs.start_date_local)  #convert data to numpy array
+
+            # y is hr
+            y = np.asarray(runs.average_heartrate)
+
+            # y_max is max hr
+            y_max = np.asarray(runs.max_heartrate)
+
+            # add a horizontal line for target hr at 130 bpm
+            target = np.full(len(x), 130, dtype=int)
+
+            # plot data points in scatter plot on ax1
+            ax1.scatter(x, y, c='#bf88f7', label='Average HR', s=5)
+            ax1.scatter(x, y_max, c='#fab498', label='Max HR', s=5)
+
+            x2 = mdates.date2num(x)
+
+            _plot_line(plt, x2, y, '#6002bf', 'dashed')
+            _plot_line(plt, x2, y_max, '#d4440b', 'dashed')
+            _plot_line(plt, x2, target, '#02bf21', 'dotted', 'Target')
+
+            # plt.xlabel('date')
+            plt.ylabel('Heart rate')
+            plt.legend()
+
+            #format the figure and display
+            fig.autofmt_xdate(rotation=45)
+            fig.tight_layout()
+
+            fig.show()
+            image_file = os.path.join(path, 'average-heart-rate-over-time.png')
+            fig.savefig(image_file)
+            plt.close(fig)
+
+    def _plot_line(plt, x, y, colour, style, label = None):
+        z = np.polyfit(x, y, 1)
+        p = np.poly1d(z)
+        y2 = p(x)
+
+        plt.plot(x, y2, colour, linestyle=style, label=label)
+
