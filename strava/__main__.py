@@ -24,7 +24,7 @@ def main(
     strava_data_service.read_data(data=data)
 
     # generate output from the data
-    # plot_service.
+    plot_service.plot_average_hr(runs=strava_data_service.get_runs_with_hr())
 
 
 if __name__ == "__main__":

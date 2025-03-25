@@ -2,12 +2,13 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import numpy as np
 import pandas as pd
+import os
 
 from datetime import datetime
 
 class PlotService:
 
-    def plot_average_speed(runs:pd.DataFrame):
+    def plot_average_speed(self, runs:pd.DataFrame):
 
         with plt.style.context('Solarize_Light2'):
 
@@ -32,7 +33,7 @@ class PlotService:
             # z=np.polyfit(x2,y,1)
             # p=np.poly1d(z)
 
-            _plot_line(plt=plt, x=x, y=y, colour='#6002bf',style='dotted')
+            self._plot_line(plt=plt, x=x, y=y, colour='#6002bf',style='dotted')
             # plt.plot(x,p(x2),'r--')
 
             plt.xlabel('km')
@@ -41,13 +42,15 @@ class PlotService:
             # fig.autofmt_xdate(rotation=45)
             fig.tight_layout()
 
+        path, file = os.path.split(__file__)
+
         fig.show()
         image_file = os.path.join(path, 'average-speed.png')
         fig.savefig(image_file)
         plt.close(fig)
 
 
-    def plot_average_hr(runs: pd.DataFrame):
+    def plot_average_hr(self, runs: pd.DataFrame):
         with plt.style.context('Solarize_Light2'):
 
             fig = plt.figure() #create overall container
@@ -72,9 +75,9 @@ class PlotService:
 
             x2 = mdates.date2num(x)
 
-            _plot_line(plt, x2, y, '#6002bf', 'dashed')
-            _plot_line(plt, x2, y_max, '#d4440b', 'dashed')
-            _plot_line(plt, x2, target, '#02bf21', 'dotted', 'Target')
+            self._plot_line(plt, x2, y, '#6002bf', 'dashed')
+            self._plot_line(plt, x2, y_max, '#d4440b', 'dashed')
+            self._plot_line(plt, x2, target, '#02bf21', 'dotted', 'Target')
 
             # plt.xlabel('date')
             plt.ylabel('Heart rate')
@@ -84,12 +87,14 @@ class PlotService:
             fig.autofmt_xdate(rotation=45)
             fig.tight_layout()
 
-            fig.show()
-            image_file = os.path.join(path, 'average-heart-rate-over-time.png')
-            fig.savefig(image_file)
-            plt.close(fig)
+        path, file = os.path.split(__file__)
 
-    def _plot_line(plt, x, y, colour, style, label = None):
+        fig.show()
+        image_file = os.path.join(path, 'average-heart-rate-over-time.png')
+        fig.savefig(image_file)
+        plt.close(fig)
+
+    def _plot_line(self, plt, x, y, colour, style, label = None):
         z = np.polyfit(x, y, 1)
         p = np.poly1d(z)
         y2 = p(x)

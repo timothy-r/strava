@@ -14,10 +14,10 @@ class Container(containers.DeclarativeContainer):
     )
 
     strava_data_service = providers.Singleton(
-        StravaDataService()
+        StravaDataService
     )
 
     plot_service = providers.Singleton(
-        PlotService,
-        strava_data_service
+        PlotService
+        # strava_data_service
     )
