@@ -19,20 +19,14 @@ class StravaService:
 
         self._config = config
         self._cache = cache_service.get(config["cache_key"])
-        # self._cache_file = cache_file
-        self._use_cache = False
-
-    def set_use_cache(self, use_cache:bool) -> None:
-        self._use_cache = use_cache
 
     def get_raw_data(self) -> list:
 
-        if self._use_cache:
-            # cached_data = self._read_cache()
-            cached_data = self._cache.read()
-            if cached_data:
-                logging.info("Reading from cached data")
-                return cached_data
+        cached_data = self._cache.read_json()
+
+        if cached_data:
+            logging.info("Reading from cached data")
+            return cached_data
 
         access_token = self._get_access_token()
         results = []
@@ -75,19 +69,3 @@ class StravaService:
         header = {'Authorization': 'Bearer ' + access_token}
         param = {'per_page': items_per_page, 'page': page}
         return requests.get(activites_url, headers=header, params=param).json()
-
-    def _read_cache(self) -> object:
-        logging.debug(f"Cache file {self._cache_file}")
-
-        try:
-            if os.path.isfile(self._cache_file):
-                with open(self._cache_file) as f:
-                    return json.load(f)
-            else:
-                return None
-        except:
-            return None
-
-    def _write_cache(self, data: str) -> None:
-        with open(self._cache_file, 'w') as f:
-            json.dump(data, f)

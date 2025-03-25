@@ -4,6 +4,7 @@ from strava.services.strava_service import StravaService
 from strava.services.strava_data_service import StravaDataService
 from strava.services.plot_service import PlotService
 from strava.services.cache_service import CacheService
+from strava.file.json_cache import JSONCache
 
 class Container(containers.DeclarativeContainer):
 

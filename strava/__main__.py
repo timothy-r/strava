@@ -4,19 +4,15 @@ import logging
 from dependency_injector.wiring import Provide, inject
 
 from strava.container import Container
-from strava.services.strava_service import StravaService
 from strava.services.plot_service import PlotService
 
 @inject
 def main(
     use_cache:bool = False,
-    strava_service: StravaService = Provide[Container.strava_service],
     plot_service: PlotService = Provide[Container.plot_service]
 ) -> None:
 
     logging.debug(f"main use_cache={use_cache}")
-
-    strava_service.set_use_cache(use_cache=use_cache)
 
     # generate output from the data
     plot_service.plot_average_hr_of_runs()

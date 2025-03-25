@@ -25,4 +25,4 @@ class JSONCache:
             json.dump(data, f)
 
     def clear(self) -> None:
-        os.remove(path=self._cache_file)
+        self.write_json("")
