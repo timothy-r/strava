@@ -19,16 +19,16 @@ def main(
 
 
 if __name__ == "__main__":
+    # logging
+    logging.basicConfig(level=logging.DEBUG)
 
     container = Container()
 
-    container.config.from_json("./config.json")
+    logging.debug(container.config.strava())
 
     container.init_resources()
     container.wire(modules=[__name__])
 
-    # logging
-    logging.basicConfig(level=logging.DEBUG)
 
     args = sys.argv
     # remove the module name

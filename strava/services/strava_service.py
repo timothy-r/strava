@@ -39,7 +39,7 @@ class StravaService:
         return results
 
     def _get_access_token(self) -> str:
-        logging.debug(f"Config {self._config}")
+        # logging.debug(f"Config {self._config}")
 
         payload = {
             'client_id': self._config['client_id'],
