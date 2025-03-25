@@ -41,7 +41,7 @@ if __name__ == "__main__":
 
     if not use_cache:
         config = container.config()
-        print(config)
+        # logging.info(config)
         cache = container.cache_service().get(config["strava"]["cache_key"])
         cache.clear()
 
