@@ -30,10 +30,7 @@ class PlotService:
             x = np.asarray(runs.distance/1000.0)  #convert data to numpy array
 
             # calculate speed in km/hr
-            # dist = metres, moving_time = seconds
-
             y = np.asarray(((runs.distance / runs.moving_time) * 60 * 60) / 1000.0)
-            # y = np.asarray(runs.average_speed)
 
             ax1.scatter(x, y, s=5) #plot data points in scatter plot on ax1
 
@@ -52,14 +49,13 @@ class PlotService:
             plt.xlabel(self._config['average_speed_of_runs']['x_label'])
             plt.ylabel(self._config['average_speed_of_runs']['y_label'])
             #format the figure and display
-            # fig.autofmt_xdate(rotation=45)
+            fig.autofmt_xdate(rotation=45)
             fig.tight_layout()
 
 
         fig.show()
         fig.savefig(self._config['average_speed_of_runs']['output'])
         plt.close(fig)
-
 
     def plot_average_hr_of_runs(self):
 
@@ -69,6 +65,7 @@ class PlotService:
 
             fig = plt.figure() #create overall container
             ax1 = fig.add_subplot(111) #add a 1 by 1 plot to the figure
+
             ax1.set_title(self._config['average_hr_of_runs']['title'])
 
             # x is date
@@ -93,7 +90,6 @@ class PlotService:
             self._plot_line(plt, x2, y_max, '#d4440b', 'dashed')
             self._plot_line(plt, x2, target, '#02bf21', 'dotted', 'Target')
 
-            # plt.xlabel('date')
             plt.xlabel(self._config['average_hr_of_runs']['x_label'])
             plt.ylabel(self._config['average_hr_of_runs']['y_label'])
             plt.legend()
@@ -103,9 +99,7 @@ class PlotService:
             fig.tight_layout()
 
         fig.show()
-
-        image_file = self._config['average_hr_of_runs']['output']
-        fig.savefig(image_file)
+        fig.savefig(self._config['average_hr_of_runs']['output'])
         plt.close(fig)
 
     def _plot_line(self, plt, x, y, colour, style, label = None):
