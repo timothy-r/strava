@@ -10,5 +10,21 @@
     },
     "cache": {
         "strava":"./cache/cache.json"
+    },
+    "plot": {
+        "average_hr_of_runs": {
+            "context": "Solarize_Light2",
+            "output": "./output/average-heart-rate-over-time.png",
+            "title": "Heart rate over time",
+            "y_label": "Heart rate",
+            "x_label":"Date"
+        },
+        "average_speed_of_runs": {
+            "context": "Solarize_Light2",
+            "output": "./output/average-speed.png",
+            "title": "Average speed over distance",
+            "y_label": "Speed (km/hr)",
+            "x_label":"Distance (km)"
+        }
     }
 }

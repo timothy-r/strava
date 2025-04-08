@@ -28,5 +28,6 @@ class Container(containers.DeclarativeContainer):
 
     plot_service = providers.Singleton(
         PlotService,
-        strava_data_service
+        strava_data_service,
+        config.plot
     )

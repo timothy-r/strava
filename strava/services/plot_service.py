@@ -10,14 +10,20 @@ from strava.services.strava_data_service import StravaDataService
 
 class PlotService:
 
-    def __init__(self, strava_data_service:StravaDataService):
+    def __init__(
+        self,
+        strava_data_service:StravaDataService,
+        config:dict
+    ):
+
         self._strava_data_service = strava_data_service
+        self._config = config
 
     def plot_average_speed_of_runs(self):
 
         runs = self._strava_data_service.get_runs()
 
-        with plt.style.context('Solarize_Light2'):
+        with plt.style.context(self._config['average_speed_of_runs']['context']):
 
             fig = plt.figure() #create overall container
             ax1 = fig.add_subplot(111) #add a 1 by 1 plot to the figure
@@ -31,7 +37,7 @@ class PlotService:
 
             ax1.scatter(x, y, s=5) #plot data points in scatter plot on ax1
 
-            ax1.set_title('Average speed over distance')
+            ax1.set_title(self._config['average_speed_of_runs']['title'])
             # ax1.set_ylim([0,5])
             #add trend line
             # x2 = mdates.date2num(x)
@@ -43,17 +49,15 @@ class PlotService:
             self._plot_line(plt=plt, x=x, y=y, colour='#6002bf',style='dotted')
             # plt.plot(x,p(x2),'r--')
 
-            plt.xlabel('km')
-            plt.ylabel('km/hr')
+            plt.xlabel(self._config['average_speed_of_runs']['x_label'])
+            plt.ylabel(self._config['average_speed_of_runs']['y_label'])
             #format the figure and display
             # fig.autofmt_xdate(rotation=45)
             fig.tight_layout()
 
-        path, file = os.path.split(__file__)
 
         fig.show()
-        image_file = os.path.join(path, 'average-speed.png')
-        fig.savefig(image_file)
+        fig.savefig(self._config['average_speed_of_runs']['output'])
         plt.close(fig)
 
 
@@ -61,11 +65,11 @@ class PlotService:
 
         runs = self._strava_data_service.get_runs_with_hr()
 
-        with plt.style.context('Solarize_Light2'):
+        with plt.style.context(self._config['average_hr_of_runs']['context']):
 
             fig = plt.figure() #create overall container
             ax1 = fig.add_subplot(111) #add a 1 by 1 plot to the figure
-            ax1.set_title('Heart rate over time')
+            ax1.set_title(self._config['average_hr_of_runs']['title'])
 
             # x is date
             x = np.asarray(runs.start_date_local)  #convert data to numpy array
@@ -90,17 +94,17 @@ class PlotService:
             self._plot_line(plt, x2, target, '#02bf21', 'dotted', 'Target')
 
             # plt.xlabel('date')
-            plt.ylabel('Heart rate')
+            plt.xlabel(self._config['average_hr_of_runs']['x_label'])
+            plt.ylabel(self._config['average_hr_of_runs']['y_label'])
             plt.legend()
 
             #format the figure and display
             fig.autofmt_xdate(rotation=45)
             fig.tight_layout()
 
-        path, file = os.path.split(__file__)
-
         fig.show()
-        image_file = os.path.join(path, 'average-heart-rate-over-time.png')
+
+        image_file = self._config['average_hr_of_runs']['output']
         fig.savefig(image_file)
         plt.close(fig)
 

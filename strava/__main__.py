@@ -16,6 +16,7 @@ def main(
 
     # generate output from the data
     plot_service.plot_average_hr_of_runs()
+    plot_service.plot_average_speed_of_runs()
 
 
 if __name__ == "__main__":
