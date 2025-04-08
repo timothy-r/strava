@@ -2,9 +2,6 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import numpy as np
 import pandas as pd
-import os
-
-from datetime import datetime
 
 from strava.services.strava_data_service import StravaDataService
 
@@ -21,7 +18,7 @@ class PlotService:
 
     def plot_average_speed_of_runs(self):
 
-        runs = self._strava_data_service.get_runs()
+        runs:pd.DataFrame = self._strava_data_service.get_runs()
 
         with plt.style.context(self._config['average_speed_of_runs']['context']):
 
@@ -59,7 +56,7 @@ class PlotService:
 
     def plot_average_hr_of_runs(self):
 
-        runs = self._strava_data_service.get_runs_with_hr()
+        runs:pd.DataFrame = self._strava_data_service.get_runs_with_hr()
 
         with plt.style.context(self._config['average_hr_of_runs']['context']):
 
